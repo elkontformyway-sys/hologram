@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>هولوجرام وسام</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script>
+<style>
+html,body{margin:0;height:100%;background:#06121a;color:#e8fbff;font:16px system-ui,sans-serif}
+model-viewer{width:100%;height:100%;--poster-color:transparent}
+button{font:inherit;border:1px solid #35e0ff;border-radius:8px;padding:12px 18px;background:#06121a;color:#e8fbff}
+.go{position:absolute;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#35e0ff;color:#06121a;font-weight:700;white-space:nowrap}
+.mode{position:absolute;top:calc(12px + env(safe-area-inset-top));right:16px}
+#note{position:absolute;top:calc(70px + env(safe-area-inset-top));left:16px;right:16px;text-align:center}
+</style>
+</head>
+<body>
+<model-viewer id="mv" src="holo.glb" alt="هولوجرام" camera-controls
+  ar ar-modes="scene-viewer webxr quick-look" ar-placement="floor" ar-scale="auto">
+  <button slot="ar-button" class="go">ظهّرني على الأرض</button>
+</model-viewer>
+<button id="mode" class="mode">ألوان طبيعية</button>
+<p id="note"></p>
+<script>
+const mv=document.getElementById('mv'),b=document.getElementById('mode'),note=document.getElementById('note');
+b.onclick=()=>{const holo=mv.getAttribute('src')==='holo.glb';mv.src=holo?'natural.glb':'holo.glb';b.textContent=holo?'هولوجرام':'ألوان طبيعية'};
+mv.addEventListener('load',()=>{note.textContent=mv.canActivateAR?'':'هذا المتصفح لا يدعم الواقع المعزز. افتح الرابط في Chrome على أندرويد أو Safari على آيفون'});
+mv.addEventListener('error',()=>{note.textContent='تعذر تحميل المجسم. تأكد من رفع كل الملفات معًا'});
+</script>
+</body>
+</html>
